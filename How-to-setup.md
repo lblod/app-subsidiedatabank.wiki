@@ -26,7 +26,7 @@ services:
 
   delta-producer-publication-graph-maintainer-subsidies:
     environment:
-      WAIT_FOR_INITIAL_SYNC: 'false' # dont preform an initial sync, just start ingesting data from now()
+      WAIT_FOR_INITIAL_SYNC: 'true'
       KEY: "subsidy-key" # the key that protects the publication endpoint from unauthorized access
 
   delta-files-share:
@@ -66,8 +66,8 @@ services:
     environment:
       BATCH_SIZE: "500"
       DCR_SYNC_BASE_URL: 'http://producer-identifier'
-      DCR_DISABLE_INITIAL_SYNC: "false" # We want to ingest all data from the start.
-      DCR_WAIT_FOR_INITIAL_SYNC: "true" # The service will not start ingesting until the initial sync is done. We want to wait.
+      DCR_DISABLE_INITIAL_SYNC: "false"
+      DCR_WAIT_FOR_INITIAL_SYNC: "true"
       DCR_SECRET_KEY: "subsidy-key" # This has to match the one one the producer side!!
       DCR_SYNC_LOGIN_ENDPOINT: "http://producer-identifier/sync/subsidies/login" # login endpoint. Check the dispatcher of loket
       DCR_START_FROM_DELTA_TIMESTAMP: "2023-01-01" # doesn't really matter for us 

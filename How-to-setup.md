@@ -4,7 +4,7 @@ This guide will help you setup a local environment where you can create subsidie
 # Config of app-digitaal-loket - Producer side
 First make sure to create the docker network `deltas-sync` by running `docker network create deltas-sync`
 
-While changes haven't been merged to main, use the following snippet for the override
+While changes haven't been merged to main, use the following snippet for the `docker-compose.override.yml`
 
 ```
 networks:

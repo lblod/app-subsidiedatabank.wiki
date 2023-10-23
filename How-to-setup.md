@@ -2,6 +2,7 @@
 This guide will help you setup a local environment where you can create subsidies in loket with a local producer-consumer delta sync. It's a short version of the [How to setup producer-consumer locally](https://github.com/lblod/app-digitaal-loket/wiki/How-to-setup-producer%E2%80%90consumer-locally) guide with some extra additions for the file sync.
 
 # Config of app-digitaal-loket - Producer side
+-> Use the subsidy-detailview branch
 First make sure to create the docker network `deltas-sync` by running `docker network create deltas-sync`
 
 While changes haven't been merged to main, use the following snippet for the `docker-compose.override.yml`
@@ -127,6 +128,6 @@ In the producer side you will also want to re-run the [initial sync](https://git
 
 Finally you can visit loket [http://localhost:99](http://localhost:99) and create a few subsidies. After a minute these subsidies will start syncing over to subsidiedatabank. 
 
-You should be seeing these subsidies in the frontend [http://localhost:81](http://localhost:81). The meta ttl files should be appearing in `/data/subsidies/meta-files/`, `/data/subsidies/tailored-meta-files/` and the attachments files in `/data/files/`. 
+You should be seeing these subsidies in the frontend [http://localhost:81](http://localhost:81), open this in a different browser to not have to log in each time when switching back to loket. The meta ttl files should be appearing in `/data/subsidies/meta-files/`, `/data/subsidies/tailored-meta-files/` and the attachments files in `/data/files/`. 
 
 If these files and/or subsidies did not appear after a few minutes something went wrong. For the files you should check the logs of the `app-subsidiedatabank-subsidies-consumer` container

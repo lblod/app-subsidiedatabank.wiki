@@ -32,6 +32,8 @@ services:
 
   delta-files-share:
     image: wolfderechter/file-share-sync-service:latest
+    environment:
+      NODE_ENV: "development"
     volumes:
       - ./data/files:/share
       - ./data/files/subsidies:/data # used to access the meta ttl files

@@ -1,0 +1,5 @@
+- config app-subsidiedatabank (met override.yml)
+- config app-digitaal-loket (met override.yml)
+- initial sync process
+- delta sync process
+- steps to check that everything works (especially file sync)

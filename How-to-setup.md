@@ -7,7 +7,7 @@ First make sure to create the docker network `deltas-sync` by running `docker ne
 
 While changes haven't been merged to main, use the following snippet for the `docker-compose.override.yml`
 
-```
+```yaml
 networks:
   deltas-sync:
     external:
@@ -52,7 +52,7 @@ services:
 
 And add this snippet to the dispatcher.ex
 
-```
+```elixir
   match "/job-initiator/*path" do
     forward conn, path, "http://delta-producer-background-jobs-initiator-subsidies/"
   end
@@ -63,7 +63,7 @@ Start the producer with `docker-compose -f docker-compose.yml -f docker-compose.
 # Config of app-subsidiedatabank - Consumer side
 
 Add the following `docker-compose.override.yml`:
-```
+```yaml
 services:
   subsidies-consumer:
     environment:
@@ -98,21 +98,21 @@ So just run either one of the branches with `ember serve --proxy http://localhos
 Before starting the consumer, we need to run an intial sync with these commands, make sure to keep an eye on `subsidie-publication-graph-maintainer` logs after each request before doing the next to confirm the previous step has finished:
 
 1. REMOVE INITIAL-SYNC:
-```
+```zsh
 curl --location --request DELETE 'http://localhost:90/job-initiator/initial-sync-jobs' \
 --header 'Accept: application/ld+json' \
 --data-raw ''
 ```
 
 2. START NEW INITIAL SYNC
-```
+```zsh
 curl --location --request POST 'http://localhost:90/job-initiator/initial-sync-jobs' \
 --header 'Accept: application/ld+json' \
 --data-raw ''
 ```
 
 3. CREATE DUMP FILE
-```
+```zsh
 curl --location --request POST 'http://localhost:90/job-initiator/dump-publication-graph-jobs' \
 --header 'Content-Type: application/vnd.api+json'
 ```

@@ -30,12 +30,6 @@ services:
       WAIT_FOR_INITIAL_SYNC: 'true'
       KEY: "subsidy-key" # the key that protects the publication endpoint from unauthorized access
 
-  delta-files-share:
-    image: wolfderechter/file-share-sync-service:latest
-    volumes:
-      - ./data/files:/share
-      - ./data/files/subsidies:/data # used to access the meta ttl files
-
   # OPTIONAL: allows you to access the frontend on port 99
   loket:
     ports:
